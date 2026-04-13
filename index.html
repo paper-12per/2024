@@ -8,79 +8,105 @@
         :root {
             --primary-color: #5d6d7e;
             --accent-color: #f4d03f;
-            --bg-color: #f8f9f9;
+            --bg-color: #fdfefe;
         }
+
         body {
             font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
             line-height: 1.6;
             margin: 0;
             background-color: var(--bg-color);
-            /* 設定貓咪背景裝飾 */
-            background-image: url('https://pngtree.com');
-            background-repeat: repeat; /* 讓它像斑點一樣重複排列 */
-            background-size: 120px;   /* 調整貓咪斑點的大小 */
-            background-attachment: fixed; /* 捲動時背景固定不變 */
-            background-blend-mode: multiply; /* 讓背景更融合，增加裝飾感 */
-            opacity: 0.95; 
-            color: #333;
-            scroll-behavior: smooth;
         }
+
+        /* 背景斑點裝飾 (帶入去背貓咪圖) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://qiantucdn.com');
+            background-repeat: repeat;
+            background-size: 120px;
+            opacity: 0.1; /* 調整為極低透明度，使浮水印消失，僅保留斑點感 */
+            z-index: -1;
+            pointer-events: none;
+        }
+
         header {
-            background-color: rgba(93, 109, 126, 0.9); /* 稍微透明，露出背景感 */
+            background-color: var(--primary-color);
             color: white;
             text-align: center;
-            padding: 4rem 1rem;
+            padding: 3rem 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
+
         nav {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.9);
             padding: 1rem;
             text-align: center;
             position: sticky;
             top: 0;
+            backdrop-filter: blur(5px);
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             z-index: 1000;
         }
+
         nav a {
             margin: 0 15px;
             text-decoration: none;
             color: var(--primary-color);
             font-weight: bold;
         }
+
         .container {
-            max-width: 900px;
+            max-width: 850px;
             margin: 2rem auto;
-            padding: 30px;
-            background-color: rgba(255, 255, 255, 0.85); /* 內容區塊半透明，確保文字清晰 */
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 0 20px;
         }
+
+        /* 第一張照片：奶油色英短 (首頁大圖) */
         .hero-img {
             width: 100%;
-            height: 450px;
-            background-image: url('https://workband.com.tw');
+            height: 480px;
+            background-image: url('https://www.workband.com.tw/store_image/miayip/P1173986966082.webp');
             background-size: cover;
             background-position: center;
-            border-radius: 15px;
-            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 2.5rem;
         }
+
+        /* 第二張照片：金點英短 (內容焦点) */
+        .spotlight-img {
+            width: 100%;
+            max-width: 600px;
+            display: block;
+            margin: 30px auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 6px solid white;
+        }
+
         h2 {
-            border-left: 5px solid var(--accent-color);
+            border-left: 6px solid var(--accent-color);
             padding-left: 15px;
             color: var(--primary-color);
-            margin-top: 2rem;
+            margin-top: 3rem;
         }
+
         .card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border: 1px solid rgba(238, 238, 238, 0.5);
             margin-bottom: 20px;
-            border: 1px solid #eee;
         }
+
         footer {
             text-align: center;
-            padding: 2rem;
-            background: rgba(238, 238, 238, 0.9);
-            margin-top: 4rem;
+            padding: 3rem;
+            color: #777;
+            font-size: 0.9rem;
         }
     </style>
 </head>
@@ -98,33 +124,40 @@
 </nav>
 
 <div class="container">
+    <!-- 第一張照片：奶油色大圖 -->
     <div class="hero-img"></div>
 
     <section id="about">
         <h2>品種簡介</h2>
-        <p>英國短毛貓（British Shorthair）是歷史最悠久的貓種之一。它們以渾圓的臉龐、粗壯的四肢和厚密的被毛著稱。</p>
+        <div class="card">
+            <p>英國短毛貓（British Shorthair）是極受歡迎的品種，擁有標誌性的渾圓臉蛋與厚實的被毛。牠們不僅外表可愛，性格更是以「穩重」與「紳士風度」聞名於世。</p>
+        </div>
     </section>
+
+    <!-- 第二張照片：金點英短焦點圖 -->
+    <img src="https://s.yimg.com/ny/api/res/1.2/gfjmaeOXcuy0.F7zCz1hmQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTY0MDtoPTQyNg--/https://s.yimg.com/uu/api/res/1.2/8vchPB6iq7JgoSYYYjQx8g--~B/aD01MzM7dz04MDA7YXBwaWQ9eXRhY2h5b24-/https://d29szjachogqwa.cloudfront.net/images/user-uploaded/%E5%A4%9A%E8%82%89%E8%B2%93%E8%88%8D.jpg" alt="金點英短" class="spotlight-img">
 
     <section id="personality">
         <h2>性格特點</h2>
         <div class="card">
-            <h3>穩重安靜</h3>
-            <p>英短通常非常冷靜，不會隨意吵鬧，是非常理想的居家伴侶。</p>
+            <p>英短非常安靜且具有獨立性。牠們喜歡待在主人的視線範圍內，但不一定需要隨時被抱著。這種適度的距離感，讓牠們成為許多忙碌現代人的最佳伴侶。</p>
         </div>
-        <!-- 中間插圖保持你之前的第二張照片 -->
-        <img src="https://gstatic.com" style="width:100%; max-width:300px; display:block; margin:20px auto; border-radius:10px;">
     </section>
 
     <section id="care">
-        <h2>日常護理</h2>
+        <h2>護理指南</h2>
         <div class="card">
-            <p>需注意飲食管理以防肥胖，並定期梳理它們濃密的被毛。</p>
+            <ul>
+                <li><strong>毛髮：</strong> 雖然是短毛但非常濃密，建議每週固定梳理 2-3 次。</li>
+                <li><strong>體態：</strong> 此品種容易發胖，日常飲食需嚴格控管。</li>
+                <li><strong>環境：</strong> 喜歡安靜舒適的環境，應提供多樣的磨爪空間。</li>
+            </ul>
         </div>
     </section>
 </div>
 
 <footer>
-    <p>&copy; 2026 英短專題網頁</p>
+    <p>&copy; 2026 英短介紹專題 | 背景斑點：去背裝飾</p>
 </footer>
 
 </body>

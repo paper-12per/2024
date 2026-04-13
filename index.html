@@ -18,15 +18,15 @@
             background-color: var(--bg-color);
         }
 
-        /* 背景裝飾：斑點效果 (使用去背圖) */
+        /* 背景斑點裝飾 (去背處理) */
         body::before {
             content: "";
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('https://qiantucdn.com');
+            background-image: url('https://preview.qiantucdn.com/58pic/74/64/33/46a58PICAedbUf3aW97ff_PIC2018.png!qt_h320_webp');
             background-repeat: repeat;
             background-size: 130px;
-            opacity: 0.1; /* 低透明度隱藏浮水印並保留裝飾感 */
+            opacity: 0.1; /* 低透明度讓浮水印不明顯，形成斑點感 */
             z-index: -1;
             pointer-events: none;
         }
@@ -42,8 +42,7 @@
             background: rgba(255, 255, 255, 0.9);
             padding: 1rem;
             text-align: center;
-            position: sticky;
-            top: 0;
+            position: sticky; top: 0;
             backdrop-filter: blur(5px);
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             z-index: 1000;
@@ -62,7 +61,7 @@
             padding: 0 20px;
         }
 
-        /* 第一張照片：奶油色英短 (封面) */
+        /* 第一張照片：奶油色大圖 */
         .hero-img {
             width: 100%;
             height: 480px;
@@ -70,11 +69,11 @@
             background-size: cover;
             background-position: center;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2.5rem;
         }
 
-        /* 第二張照片：蝴蝶結英短 (內容) */
+        /* 第二張照片：蝴蝶結英短 */
         .content-img {
             width: 100%;
             max-width: 600px;
@@ -89,7 +88,6 @@
             border-left: 6px solid var(--accent-color);
             padding-left: 15px;
             color: var(--primary-color);
-            margin-top: 3rem;
         }
 
         .card {
@@ -101,18 +99,19 @@
         }
 
         /* --- 遊戲區塊 --- */
-        #game-box {
+        #game-section {
             background-color: #f2f4f4;
             border: 2px dashed var(--primary-color);
             border-radius: 20px;
             padding: 30px;
             text-align: center;
             margin-top: 4rem;
+            position: relative;
         }
 
-        #game-area {
+        #game-canvas {
             width: 100%;
-            height: 300px;
+            height: 350px;
             background-color: #d5dbdb;
             border-radius: 15px;
             position: relative;
@@ -121,15 +120,38 @@
             cursor: crosshair;
         }
 
-        .cat-target {
-            width: 70px;
-            height: 70px;
+        .game-cat {
+            width: 80px;
+            height: 80px;
             position: absolute;
-            background: url('https://qiantucdn.com') center/contain no-repeat;
+            background: url('https://preview.qiantucdn.com/58pic/74/64/33/46a58PICAedbUf3aW97ff_PIC2018.png!qt_h320_webp') center/contain no-repeat;
+            mix-blend-mode: multiply; /* 關鍵：去除白色背景 */
             cursor: pointer;
+            transition: transform 0.1s;
         }
 
-        #start-btn {
+        /* WIN 畫面顯示 */
+        #win-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            border-radius: 15px;
+        }
+
+        #win-text {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        button#start-btn {
             background-color: var(--primary-color);
             color: white;
             border: none;
@@ -156,94 +178,132 @@
 <nav>
     <a href="#about">關於英短</a>
     <a href="#personality">性格特質</a>
-    <a href="#game-box">挑戰躲貓貓</a>
+    <a href="#game-section">抓抓小遊戲</a>
 </nav>
 
 <div class="container">
-    <!-- 第一張照片：奶油色大封面 -->
     <div class="hero-img"></div>
 
     <section id="about">
         <h2>品種簡介</h2>
         <div class="card">
-            <p>英國短毛貓以其厚密的藍灰色被毛和銅橘色的眼睛最為經典。牠們擁有強健的體魄和友善的個性，是居家寵物的絕佳選擇。</p>
+            <p>英國短毛貓以其渾圓的體型與極佳的耐性聞名。第一張照片展示了牠們奶油色的柔軟美感。</p>
         </div>
     </section>
 
-    <!-- 第二張照片：金點蝴蝶結焦點圖 -->
-    <img src="https://s.yimg.com/ny/api/res/1.2/gfjmaeOXcuy0.F7zCz1hmQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTY0MDtoPTQyNg--/https://s.yimg.com/uu/api/res/1.2/8vchPB6iq7JgoSYYYjQx8g--~B/aD01MzM7dz04MDA7YXBwaWQ9eXRhY2h5b24-/https://d29szjachogqwa.cloudfront.net/images/user-uploaded/%E5%A4%9A%E8%82%89%E8%B2%93%E8%88%8D.jpg" alt="蝴蝶結英短" class="content-img">
+    <!-- 第二張照片 -->
+    <img src="https://s.yimg.com/ny/api/res/1.2/gfjmaeOXcuy0.F7zCz1hmQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTY0MDtoPTQyNg--/https://s.yimg.com/uu/api/res/1.2/8vchPB6iq7JgoSYYYjQx8g--~B/aD01MzM7dz04MDA7YXBwaWQ9eXRhY2h5b24-/https://d29szjachogqwa.cloudfront.net/images/user-uploaded/%E5%A4%9A%E8%82%89%E8%B2%93%E8%88%8D.jpg" class="content-img">
 
     <section id="personality">
         <h2>性格特點</h2>
         <div class="card">
-            <p>這種貓咪極其安靜，適應力強，既能與小孩相處融洽，也能與其他寵物和諧共存。牠們雖然獨立，但仍需要主人的耐心與愛護。</p>
+            <p>英短非常安靜，適應力強，喜歡低調地陪伴在主人身邊，是居家生活的最優選擇。</p>
         </div>
     </section>
 
-    <!-- 貓咪小遊戲 -->
-    <section id="game-box">
-        <h2>🐾 躲貓貓挑戰賽 🐾</h2>
-        <p>點擊隨機出現的貓咪，10 秒內挑戰最高分！</p>
-        <p>得分：<span id="score">0</span> | 倒數：<span id="timer">10</span>s</p>
-        <div id="game-area"></div>
-        <button id="start-btn" onclick="runGame()">開始挑戰</button>
+    <!-- 遊戲區塊 -->
+    <section id="game-section">
+        <h2>🐾 抓抓挑戰賽 🐾</h2>
+        <p>10 秒內抓到 10 隻貓咪即可獲勝！</p>
+        <div style="font-size: 1.2rem; margin-bottom: 10px;">
+            得分：<span id="score">0</span> / 10 | 倒數：<span id="timer">10</span>s
+        </div>
+        
+        <div id="game-canvas">
+            <div id="win-overlay">
+                <p id="win-text">🎉 WIN! 🎉</p>
+                <button onclick="resetGame()" style="background:none; border:1px solid #777; cursor:pointer; padding:5px 15px; border-radius:15px;">再試一次</button>
+            </div>
+        </div>
+        
+        <button id="start-btn" onclick="startGame()">開始挑戰</button>
     </section>
 </div>
 
 <footer>
-    <p>&copy; 2026 萌貓設計網頁 | 專為英短愛好者打造</p>
+    <p>&copy; 2026 英短介紹專題</p>
 </footer>
 
 <script>
     let score = 0;
     let timer = 10;
-    let gameActive = false;
-    const gameArea = document.getElementById('game-area');
-    const scoreEl = document.getElementById('score');
-    const timerEl = document.getElementById('timer');
+    let gameInterval;
+    let spawnTimeout;
+    let isPlaying = false;
 
-    function runGame() {
-        if(gameActive) return;
-        gameActive = true;
+    const scoreDisplay = document.getElementById('score');
+    const timerDisplay = document.getElementById('timer');
+    const canvas = document.getElementById('game-canvas');
+    const winOverlay = document.getElementById('win-overlay');
+    const startBtn = document.getElementById('start-btn');
+
+    function startGame() {
+        if (isPlaying) return;
+        isPlaying = true;
         score = 0;
         timer = 10;
-        scoreEl.innerText = score;
-        timerEl.innerText = timer;
-        
-        let countdown = setInterval(() => {
+        scoreDisplay.innerText = score;
+        timerDisplay.innerText = timer;
+        winOverlay.style.display = 'none';
+        startBtn.style.display = 'none';
+
+        gameInterval = setInterval(() => {
             timer--;
-            timerEl.innerText = timer;
-            if(timer <= 0) {
-                clearInterval(countdown);
-                gameActive = false;
-                gameArea.innerHTML = '';
-                alert("挑戰結束！你抓到了 " + score + " 隻英短！");
-            }
+            timerDisplay.innerText = timer;
+            if (timer <= 0) endGame(false);
         }, 1000);
 
         spawnCat();
     }
 
     function spawnCat() {
-        if(!gameActive) return;
-        gameArea.innerHTML = '';
+        if (!isPlaying) return;
+        
+        // 清除舊貓 (不包含 win-overlay)
+        const oldCats = canvas.querySelectorAll('.game-cat');
+        oldCats.forEach(c => c.remove());
+
         const cat = document.createElement('div');
-        cat.className = 'cat-target';
+        cat.className = 'game-cat';
         
-        const x = Math.random() * (gameArea.clientWidth - 70);
-        const y = Math.random() * (gameArea.clientHeight - 70);
-        
-        cat.style.left = x + 'px';
-        cat.style.top = y + 'px';
-        
-        cat.onclick = () => {
+        const maxX = canvas.clientWidth - 80;
+        const maxY = canvas.clientHeight - 80;
+        cat.style.left = Math.random() * maxX + 'px';
+        cat.style.top = Math.random() * maxY + 'px';
+
+        cat.onclick = (e) => {
+            e.stopPropagation();
             score++;
-            scoreEl.innerText = score;
-            spawnCat();
+            scoreDisplay.innerText = score;
+            if (score >= 10) {
+                endGame(true);
+            } else {
+                spawnCat();
+            }
         };
+
+        canvas.appendChild(cat);
+        spawnTimeout = setTimeout(spawnCat, 800); // 貓咪閃現的速度
+    }
+
+    function endGame(isWin) {
+        isPlaying = false;
+        clearInterval(gameInterval);
+        clearTimeout(spawnTimeout);
         
-        gameArea.appendChild(cat);
-        setTimeout(() => { if(gameActive) spawnCat(); }, 900); // 貓咪會不斷換位置
+        if (isWin) {
+            winOverlay.style.display = 'flex';
+        } else {
+            alert("時間到！你抓到了 " + score + " 隻貓咪，差一點就贏了！");
+            resetGame();
+        }
+    }
+
+    function resetGame() {
+        winOverlay.style.display = 'none';
+        startBtn.style.display = 'inline-block';
+        const cats = canvas.querySelectorAll('.game-cat');
+        cats.forEach(c => c.remove());
     }
 </script>
 

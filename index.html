@@ -15,17 +15,24 @@
             line-height: 1.6;
             margin: 0;
             background-color: var(--bg-color);
+            /* 設定貓咪背景裝飾 */
+            background-image: url('https://pngtree.com');
+            background-repeat: repeat; /* 讓它像斑點一樣重複排列 */
+            background-size: 120px;   /* 調整貓咪斑點的大小 */
+            background-attachment: fixed; /* 捲動時背景固定不變 */
+            background-blend-mode: multiply; /* 讓背景更融合，增加裝飾感 */
+            opacity: 0.95; 
             color: #333;
             scroll-behavior: smooth;
         }
         header {
-            background-color: var(--primary-color);
+            background-color: rgba(93, 109, 126, 0.9); /* 稍微透明，露出背景感 */
             color: white;
             text-align: center;
             padding: 4rem 1rem;
         }
         nav {
-            background: #fff;
+            background: rgba(255, 255, 255, 0.95);
             padding: 1rem;
             text-align: center;
             position: sticky;
@@ -42,49 +49,37 @@
         .container {
             max-width: 900px;
             margin: 2rem auto;
-            padding: 0 20px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.85); /* 內容區塊半透明，確保文字清晰 */
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
-        /* 第一張照片：首頁大圖 */
         .hero-img {
             width: 100%;
-            height: 500px;
-            background-image: url('https://www.workband.com.tw/store_image/miayip/P1173986966082.webp');
+            height: 450px;
+            background-image: url('https://workband.com.tw');
             background-size: cover;
             background-position: center;
             border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             margin-bottom: 2rem;
-        }
-        /* 第二張照片：插圖 */
-        .feature-img {
-            width: 100%;
-            max-width: 400px;
-            display: block;
-            margin: 20px auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
         h2 {
             border-left: 5px solid var(--accent-color);
             padding-left: 15px;
             color: var(--primary-color);
-            margin-top: 3rem;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            margin-top: 2rem;
         }
         .card {
             background: white;
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border: 1px solid #eee;
         }
         footer {
             text-align: center;
             padding: 2rem;
-            background: #eee;
+            background: rgba(238, 238, 238, 0.9);
             margin-top: 4rem;
         }
     </style>
@@ -103,50 +98,33 @@
 </nav>
 
 <div class="container">
-    <!-- 顯示第一張照片 -->
     <div class="hero-img"></div>
 
     <section id="about">
         <h2>品種簡介</h2>
-        <p>英國短毛貓（British Shorthair）是歷史最悠久的貓種之一，原產於英國。它們以渾圓的臉龐、粗壯的四肢和厚密的被毛著稱。最受歡迎的顏色是「英短藍」，但其實還有許多不同的花色與圖案。</p>
+        <p>英國短毛貓（British Shorthair）是歷史最悠久的貓種之一。它們以渾圓的臉龐、粗壯的四肢和厚密的被毛著稱。</p>
     </section>
 
     <section id="personality">
         <h2>性格特點</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>穩重安靜</h3>
-                <p>英短通常非常冷靜，不會隨意吵鬧，是非常理想的居家伴侶。</p>
-            </div>
-            <div class="card">
-                <h3>適應力強</h3>
-                <p>不論是單身貴族還是大家庭，英短都能很好地融入環境。</p>
-            </div>
+        <div class="card">
+            <h3>穩重安靜</h3>
+            <p>英短通常非常冷靜，不會隨意吵鬧，是非常理想的居家伴侶。</p>
         </div>
-        
-        <!-- 顯示第二張照片 -->
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtQxMIg3dc-IUQNI9nuAIg4Tzn_pv9vrw6_g&s" alt="可愛英短" class="feature-img">
-        
-        <div class="card" style="margin-top: 20px;">
-            <h3>紳士風度</h3>
-            <p>雖然喜歡陪伴，但它們通常不會過度黏人，保持著適度的獨立感。</p>
-        </div>
+        <!-- 中間插圖保持你之前的第二張照片 -->
+        <img src="https://gstatic.com" style="width:100%; max-width:300px; display:block; margin:20px auto; border-radius:10px;">
     </section>
 
     <section id="care">
         <h2>日常護理</h2>
         <div class="card">
-            <ul>
-                <li><strong>飲食控制：</strong> 英短容易發胖，需注意食量管理。</li>
-                <li><strong>毛髮梳理：</strong> 被毛濃密，建議每週至少梳理兩次以減少掉毛。</li>
-                <li><strong>陪伴時間：</strong> 雖然獨立，仍需要定期的互動與遊戲。</li>
-            </ul>
+            <p>需注意飲食管理以防肥胖，並定期梳理它們濃密的被毛。</p>
         </div>
     </section>
 </div>
 
 <footer>
-    <p>&copy; 2026 我的英短介紹網頁 | 建立於 GitHub Pages</p>
+    <p>&copy; 2026 英短專題網頁</p>
 </footer>
 
 </body>
